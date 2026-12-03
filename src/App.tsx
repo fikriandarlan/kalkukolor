@@ -1,20 +1,12 @@
+import { calculate, cleanNumber, type Operator } from './utils/calculator'
 import { useCallback, useEffect, useState } from 'react'
 import './App.css'
 
-type Operator = '+' | '−' | '×' | '÷'
 type Calculation = { id: string; expression: string; result: string }
 const HISTORY_KEY = 'kalkulator-pintar-history-v1'
 const operators: Operator[] = ['+', '−', '×', '÷']
 const keypad = ['AC', '±', '%', '÷', '7', '8', '9', '×', '4', '5', '6', '−', '1', '2', '3', '+', '⌫', '0', '.', '=']
 
-function calculate(a: number, b: number, op: Operator): number {
-  switch (op) {
-    case '+': return a + b
-    case '−': return a - b
-    case '×': return a * b
-    case '÷': return a / b
-  }
-}
 function pretty(value: string): string {
   if (value === 'Error') return value
   const [integer, fraction] = value.split('.')
@@ -22,10 +14,6 @@ function pretty(value: string): string {
   const digits = isNegative ? integer.slice(1) : integer
   const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
   return `${isNegative ? '−' : ''}${grouped}${fraction === undefined ? '' : ',' + fraction}`
-}
-function cleanNumber(number: number): string {
-  if (!Number.isFinite(number)) return 'Error'
-  return String(Number(number.toPrecision(12)))
 }
 function loadHistory(): Calculation[] {
   try {
