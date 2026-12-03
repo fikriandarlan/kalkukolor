@@ -1,75 +1,137 @@
-# React + TypeScript + Vite
+# Kalkulator Pintar
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi kalkulator web responsif buatan **Fikside (Thefikside)**, dikembangkan sebagai project pembelajaran dan portofolio menggunakan React, TypeScript, dan Vite.
 
-Currently, two official plugins are available:
+Repository: https://github.com/fikriandarlan/kalkukolor
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fitur yang sudah tersedia
 
-## React Compiler
+- Operasi penjumlahan, pengurangan, perkalian, dan pembagian.
+- Angka desimal, persen, dan perubahan tanda positif/negatif.
+- Tombol AC (reset), backspace, serta dukungan keyboard.
+- Format angka Indonesia pada tampilan (titik sebagai pemisah ribuan, koma sebagai desimal).
+- Riwayat maksimal 30 perhitungan, tersimpan di `localStorage` browser.
+- Tampilan responsif dengan branding Thefikside dan footer Fikside.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Catatan:** versi saat ini merupakan kalkulator dasar. Kalkulator saintifik, konversi satuan, finansial, dan asisten AI masih dalam rencana pengembangan.
 
-## Expanding the ESLint configuration
+## Teknologi yang digunakan
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Teknologi | Kegunaan |
+| --- | --- |
+| React 19 | Komponen dan interaksi antarmuka |
+| TypeScript 6 | Pengetikan statis |
+| Vite 8 | Development server dan build |
+| HTML5 + CSS3 | Struktur dan desain responsif |
+| JavaScript (ES Modules) | Logika interaksi dan perhitungan |
+| Browser localStorage | Menyimpan riwayat tanpa akun atau database |
+| ESLint | Pemeriksaan kualitas kode |
+| Git dan GitHub | Version control dan kolaborasi |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Pengujian:** Vitest digunakan pada branch pengembangan `feature/calculator-testing`. Pengujian belum digabungkan ke branch `main`.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Persyaratan
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js dan npm (project dikembangkan menggunakan Node.js 24 dan npm 11).
+- Git (untuk clone repository).
+- Browser modern.
 
+## Cara menjalankan di komputer lokal
+
+### 1. Clone repository
+
+```bash
+git clone https://github.com/fikriandarlan/kalkukolor.git
+cd kalkukolor
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Jika project sudah tersedia di `C:\Users\support\fikside\kalkulator`, gunakan folder tersebut tanpa melakukan clone ulang.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 2. Install dependencies
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
+
+### 3. Jalankan development server
+
+```bash
+npm run dev
+```
+
+Buka alamat lokal yang ditampilkan Vite di terminal (umumnya `http://localhost:5173/`).
+
+### 4. Build untuk production
+
+```bash
+npm run build
+```
+
+Hasil build berada di folder `dist/`.
+
+### 5. Preview hasil build
+
+```bash
+npm run preview
+```
+
+Buka alamat yang ditampilkan terminal.
+
+### 6. Pemeriksaan kode
+
+```bash
+npm run lint
+```
+
+### 7. Unit testing (branch pengembangan)
+
+Pada branch `feature/calculator-testing`, setelah dependensi terpasang:
+
+```bash
+npx vitest run
+```
+
+Pengujian ini mencakup operasi aritmetika, bilangan negatif/desimal, dan hasil tidak valid (misalnya pembagian dengan nol). Pastikan branch tersebut sudah tersedia sebelum menjalankannya.
+
+## Cara memakai kalkulator
+
+1. Ketik angka menggunakan tombol di layar atau keyboard.
+2. Pilih operator `+`, `−`, `×`, atau `÷`, lalu masukkan angka berikutnya.
+3. Tekan `=` atau Enter untuk melihat hasil.
+4. Gunakan AC atau Escape untuk mereset, dan Backspace untuk menghapus satu karakter.
+5. Klik tombol riwayat untuk melihat atau menghapus perhitungan sebelumnya.
+
+Data riwayat berada di browser yang digunakan; tidak disimpan ke server.
+
+## Struktur utama
+
+```text
+public/              # Favicon dan aset publik
+src/
+  App.tsx            # Antarmuka dan interaksi utama
+  App.css            # Styling aplikasi
+  index.css          # Styling global
+  main.tsx           # Entry point React
+index.html
+package.json
+vite.config.ts
+```
+
+Pada branch testing, fungsi hitung dipisahkan ke `src/utils/calculator.ts` dan pengujian berada di `src/utils/calculator.test.ts`.
+
+## Rencana pengembangan
+
+- [x] Kalkulator dasar dan UI responsif
+- [x] Riwayat perhitungan lokal
+- [x] Integrasi repository GitHub
+- [ ] Merge pengujian unit Vitest ke `main`
+- [ ] Kalkulator saintifik
+- [ ] Konversi satuan
+- [ ] Kalkulator finansial
+- [ ] Penjelasan langkah perhitungan
+- [ ] Asisten AI
+- [ ] Demo online
+
+---
+
+**Thefikside** · Fikside - © 2026
